@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FF NEXUS // Centro Táctico de Recargas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Notificación flotante de compras en tiempo real -->
+  <div id="live-ticker" class="live-ticker glass-panel" aria-live="polite">
+    <span class="pulse-dot"></span>
+    <div class="ticker-content">
+      <span class="ticker-tag">EN VIVO</span>
+      <p id="ticker-text">Conectando con la red de recargas...</p>
+    </div>
+  </div>
+
+  <!-- Header con navegación fija -->
+  <header class="navbar glass-panel">
+    <div class="container nav-wrapper">
+      <a href="#" class="brand">
+        <span class="brand-icon">◆</span>
+        <span>FF<span class="accent-text">NEXUS</span></span>
+      </a>
+      
+      <nav class="nav-links" id="nav-links">
+        <a href="#tienda">Diamantes</a>
+        <a href="#pase-elite">Pase Élite</a>
+        <a href="#lore">Archivos Lore</a>
+        <a href="#galeria">Galería</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="monthly-stat">
+          <span class="stat-label">MES ACTUAL:</span>
+          <span id="monthly-diamonds-counter" class="stat-value mono">1,482,900</span>
+          <span class="diamond-mini">◆</span>
+        </div>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección Hero -->
+    <section class="hero">
+      <div class="hero-grid-bg"></div>
+      <div class="container hero-content">
+        <div class="badge-cyber">SISTEMA DE ENTREGA INSTANTÁNEA // ID DIRECTO</div>
+        <h1>POTENCIA TU ARSENAL EN <span class="text-gradient">FREE FIRE</span></h1>
+        <p class="hero-subtitle">
+          Recarga diamantes y activa tu Pase Élite en segundos sin contraseñas. 
+          Transacciones encriptadas con acreditación inmediata en tu cuenta oficial.
+        </p>
+        <div class="hero-cta">
+          <a href="#tienda" class="btn btn-primary">ADQUIRIR DIAMANTES</a>
+          <a href="#pase-elite" class="btn btn-outline">EXPLORAR PASE ÉLITE</a>
+        </div>
+
+        <!-- Barra de métricas rápidas -->
+        <div class="hero-metrics glass-panel">
+          <div class="metric-item">
+            <span class="metric-num mono">&lt; 15s</span>
+            <span class="metric-desc">Tiempo de entrega</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-num mono">100%</span>
+            <span class="metric-desc">Vía ID de Jugador</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-num mono">+10%</span>
+            <span class="metric-desc">Bono en recargas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terminal de Recarga y Tienda de Diamantes -->
+    <section id="tienda" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// MÓDULO DE SUMINISTROS</span>
+          <h2>TIENDA DE DIAMANTES</h2>
+          <p>Ingresa tu ID de jugador, selecciona tu paquete y completa la orden.</p>
+        </div>
+
+        <div class="store-layout">
+          <!-- Columna Izquierda: Catálogo -->
+          <div class="packages-grid" id="packages-grid">
+            <!-- Generado dinámicamente por JS -->
+          </div>
+
+          <!-- Columna Derecha: Terminal de Checkout -->
+          <aside class="checkout-terminal glass-panel">
+            <div class="terminal-header">
+              <span class="terminal-dots"><i></i><i></i><i></i></span>
+              <span class="mono">TERMINAL_DE_ORDEN.EXE</span>
+            </div>
+
+            <form id="recharge-form" class="terminal-body">
+              <div class="form-group">
+                <label for="player-id">ID DE JUGADOR (UID)</label>
+                <div class="input-with-btn">
+                  <input type="text" id="player-id" class="mono" placeholder="Ej: 284910472" maxlength="12" required>
+                  <button type="button" id="verify-id-btn" class="btn-verify">VERIFICAR</button>
+                </div>
+                <small id="player-status" class="status-msg"></small>
+              </div>
+
+              <div class="summary-box">
+                <div class="summary-row">
+                  <span>Paquete:</span>
+                  <strong id="selected-pkg-name">Ninguno seleccionado</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Bono incluido:</span>
+                  <span id="selected-pkg-bonus" class="accent-text mono">+0 ◆</span>
+                </div>
+                <div class="summary-row total-row">
+                  <span>TOTAL A PAGAR:</span>
+                  <span id="selected-pkg-price" class="mono">$0.00 USD</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>MÉTODO DE PAGO</label>
+                <div class="payment-methods">
+                  <label class="pay-option">
+                    <input type="radio" name="payment" value="Nequi / Transferencia" checked>
+                    <span>Transferencia</span>
+                  </label>
+                  <label class="pay-option">
+                    <input type="radio" name="payment" value="Tarjeta">
+                    <span>Tarjeta</span>
+                  </label>
+                  <label class="pay-option">
+                    <input type="radio" name="payment" value="Cripto USDT">
+                    <span>USDT</span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" id="submit-order-btn" class="btn btn-primary btn-block" disabled>
+                CONFIRMAR RECARGA
+              </button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Pase Élite / Booyah Pass -->
+    <section id="pase-elite" class="section section-alt">
+      <div class="container">
+        <div class="elite-banner glass-panel">
+          <div class="elite-info">
+            <span class="badge-wine">TEMPORADA ACTIVA // ACCESO VIP</span>
+            <h2>PASE ÉLITE &amp; BOOYAH PASS</h2>
+            <p>
+              Desbloquea aspectos evolutivos, emotes exclusivos, cajas de botín legendarias y 
+              recompensas diarias acumulables. Elige tu nivel de acceso táctico.
+            </p>
+            
+            <div class="elite-tiers">
+              <div class="tier-card" data-tier="estandar">
+                <div class="tier-header">
+                  <h3>PASE ESTÁNDAR
